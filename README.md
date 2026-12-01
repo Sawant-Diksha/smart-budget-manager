@@ -2,6 +2,17 @@
 
 SmartSpend AI is a student budget manager with a React SPA, a Java 17 Spring Boot API, and MySQL 8. It plans daily spending after bills, emergency reserves, and funded savings goals. The app uses INR and defaults to the Asia/Kolkata time zone.
 
+## Screenshots
+
+<img width="1521" height="710" alt="SmartSpend dashboard" src="https://github.com/user-attachments/assets/af88f67d-5075-4841-bd57-e876719f4aa3" />
+
+<img width="1513" height="713" alt="Daily Goals" src="https://github.com/user-attachments/assets/70211125-7f34-42b8-804a-93a4c42a93f3" />
+
+<img width="1502" height="711" alt="Healthy Sawaps" src="https://github.com/user-attachments/assets/99480de5-4cfd-46e8-8882-c3e9d4beb14e" />
+
+<img width="1510" height="712" alt="Spending Simulator" src="https://github.com/user-attachments/assets/1bde7c89-656d-4c6e-b979-290e64669385" />
+
+
 ## Quick start with Docker
 
 1. Copy `.env.example` to `.env`. Supply separate random values for `DB_PASSWORD`, `MYSQL_ROOT_PASSWORD`, and `JWT_SECRET`. Generate a JWT secret with `openssl rand -hex 32`.
@@ -10,6 +21,8 @@ SmartSpend AI is a student budget manager with a React SPA, a Java 17 Spring Boo
 4. Run `docker compose logs -f backend` to inspect startup or configuration issues. Flyway creates the tables and swap rules on startup. The database volume persists across normal restarts.
 
 ## Develop locally
+
+- On Windows, open backend/pom.xml in IntelliJ as a Maven project. Create an empty smartspend database in MySQL, then set DB_USER, DB_PASSWORD, and JWT_SECRET in the environment used by IntelliJ’s Maven runner. Run spring-boot:run from the Maven panel so Flyway can create the tables. Check http://localhost:8080/api/health for {"status":"up"}.
 
 - Install Java 17 with a compiler, Maven 3.9+, Node 22+, and MySQL 8.
 - Create an empty `smartspend` database and an application account with privileges on that schema. Review `database/schema.sql` in MySQL Workbench. Flyway applies the versioned migrations in `database/` to the empty database on startup.
